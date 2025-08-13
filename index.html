@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Chúc mừng tốt nghiệp — Chứng nhận dành cho Đạt</title>
+<style>
+  :root{
+    --bg1: #0f1724;
+    --bg2: #0b3d91;
+    --card:#0e2a47;
+    --accent: #ffd166;
+    --muted:#b6c8e6;
+    --glass: rgba(255,255,255,0.06);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+  body{
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(11,61,145,0.12), transparent),
+                linear-gradient(180deg,var(--bg1),var(--bg2));
+    color: #eef6ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+  }
+  .stage{
+    width:100%;
+    max-width:1100px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+    border-radius:18px;
+    padding:20px;
+    box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+    position:relative;
+    overflow:hidden;
+  }
+  header.top{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .brand h1{margin:0;font-size:20px;letter-spacing:0.6px}
+  .brand p{margin:0;color:var(--muted);font-size:13px}
+
+  /* CERTIFICATE CARD */
+  .cert-wrap{display:flex;align-items:center;justify-content:center;padding:18px;}
+  .certificate{
+    width:820px;
+    max-width:94%;
+    background: linear-gradient(135deg,#fff 0%, #f8fbff 100%);
+    color:#0b2b4a;
+    border-radius:16px;
+    padding:28px;
+    box-shadow: 0 14px 40px rgba(3,10,28,0.35);
+    display:flex;
+    gap:22px;
+    align-items:center;
+    transform-origin:center;
+    cursor:pointer;
+    transition: transform .35s ease, opacity .35s ease;
+    border: 6px solid rgba(11,61,145,0.07);
+    flex-wrap:wrap;
+  }
+  .certificate:hover{transform: translateY(-6px) rotate(-0.5deg); box-shadow: 0 20px 60px rgba(3,10,28,0.45);}
+  .avatar{
+    width:150px;height:150px;border-radius:14px;flex:0 0 150px;
+    background:linear-gradient(180deg,#e6f2ff,#dcecff);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    border:6px solid rgba(11,61,145,0.06);
+  }
+  .avatar img{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .cert-body{flex:1;min-width:220px}
+  .cert-title{font-size:18px;color:var(--bg2); font-weight:700; margin:0 0 8px 0}
+  .cert-main{
+    font-size:28px;font-weight:800; margin:6px 0 8px 0;
+    letter-spacing:1px;
+  }
+  .cert-sub{font-size:14px;color: #2b4860;margin-bottom:10px}
+  .decor{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap;}
+  .seal{
+    background:linear-gradient(180deg,#ffd166,#ffb545);
+    color:#10203a;padding:6px 12px;border-radius:10px;font-weight:700;
+    box-shadow:0 6px 18px rgba(255,177,63,0.18);
+  }
+  .certificate.hidden{opacity:0; transform: scale(.96) translateY(12px); pointer-events:none;}
+
+  /* FIREWORKS canvas */
+  canvas#fw{position:absolute;inset:0;pointer-events:none;z-index:8;}
+
+  /* GALLERY */
+  .gallery{
+    display:none;
+    gap:18px;
+    padding:22px;
+    z-index:10;
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity 0.6s ease,transform 0.6s ease;
+  }
+  .gallery.show{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    opacity:1;
+    transform:translateY(0);
+  }
+  .photo-slot{
+    aspect-ratio: 4 / 3;
+    border-radius:12px;
+    background:var(--glass);
+    display:flex;align-items:center;justify-content:center;
+    border:1px dashed rgba(255,255,255,0.06);
+    position:relative;overflow:hidden;
+    cursor:pointer;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .photo-slot:hover{transform:translateY(-6px);box-shadow: 0 14px 40px rgba(2,6,23,0.4);}
+  .photo-slot img{width:100%;height:100%;object-fit:cover;display:block;}
+  .photo-label{
+    position:absolute;left:12px;bottom:10px;font-weight:700;font-size:13px;color:var(--accent);
+    background: rgba(2,6,23,0.35);padding:6px 8px;border-radius:8px;
+  }
+
+  /* MESSAGE */
+  .msg-board{
+    grid-column: 1 / -1;
+    margin-top:8px;
+    background: linear-gradient(180deg, rgba(8,20,40,0.85), rgba(8,20,40,0.75));
+    padding:18px;border-radius:12px;min-height:90px;display:flex;align-items:center;gap:12px;
+    color:var(--muted);
+  }
+  .msg{display:none;font-size:16px;}
+  .msg.active{display:block;color:#fff;font-weight:600;font-size:17px;}
+
+  .hint{font-size:13px;color:var(--muted);margin-top:12px;text-align:center;}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <header class="top">
+      <div class="brand">
+        <h1>Chúc mừng tốt nghiệp</h1>
+        <p>Thiết kế dành cho Đạt — nhấn vào bằng để mở bất ngờ 🎉</p>
+      </div>
+    </header>
+
+    <div class="cert-wrap" id="certWrap">
+      <article class="certificate" id="certificate" role="button" tabindex="0">
+        <div class="avatar">
+          <img class="avatar-img" src="z6904463653497_a96fce67b02ab44be2706a198559de95.jpg" alt="Ảnh đại diện Đạt"/>
+        </div>
+        <div class="cert-body">
+          <p class="cert-title">BẰNG CHỨNG NHẬN</p>
+          <div class="cert-main">Chúc mừng <span id="recipientName">Đạt</span><br/><small style="font-size:14px">đã đậu tốt nghiệp</small></div>
+          <p class="cert-sub">Được trao để ghi nhận nỗ lực, đam mê và thành tích tuyệt vời trong hành trình học tập.</p>
+          <div class="decor">
+            <div class="seal">Chứng nhận chính thức</div>
+            <div style="flex:1"></div>
+            <div style="font-size:13px;color:#345874">Ngày: <strong id="certDate"></strong></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <canvas id="fw"></canvas>
+
+    <section class="gallery" id="gallery">
+      <div class="photo-slot" data-index="1"><img src="z6904463671253_5f5a8c9792e49241784bddd1eac46a69.jpg" alt="Ảnh chúc mừng 1"></div>
+      <div class="photo-slot" data-index="2"><img src="z6904463675006_58587356ee6dbee828e0c65c47dfce52.jpg" alt="Ảnh chúc mừng 2"></div>
+      <div class="photo-slot" data-index="3"><img src="z6904463687176_a67c0aefc9d3351cf371e30bbd08cdf9.jpg" alt="Ảnh chúc mừng 3"></div>
+      <div class="photo-slot" data-index="4"><img src="z6904463705142_756ddb2f0d238d73bb6fb43d28d4b952.jpg" alt="Ảnh chúc mừng 4"></div>
+      <div class="msg-board" id="msgBoard">
+        <div class="msg" id="msg1">🎉 Ảnh 1: Như chúc Đạt thành công trong công việc hơn nhaa
+</div>
+        <div class="msg" id="msg2">🌟 Ảnh 2: Quỳnh chúc Đạt sớm lấy vợ</div>
+        <div class="msg" id="msg3">🏆 Ảnh 3: Hiền chúc Đạt sớm thành đại gia</div>
+        <div class="msg" id="msg4">🎓 Ảnh 4: Hãy ăn mừng hôm nay và tiếp tục chinh phục ước mơ!</div>
+      </div>
+    </section>
+  </div>
+
+<script>
+  document.getElementById('certDate').textContent = (new Date()).toLocaleDateString('vi-VN');
+
+  const certificate = document.getElementById('certificate');
+  const fwCanvas = document.getElementById('fw');
+  const gallery = document.getElementById('gallery');
+  const msgs = {1:msg1,2:msg2,3:msg3,4:msg4};
+  let activeMsg = null;
+
+  certificate.addEventListener('click', async ()=>{
+    certificate.classList.add('hidden');
+    await new Promise(r=>setTimeout(r,200));
+    startFireworks(fwCanvas, 2400);
+    setTimeout(()=>{
+      gallery.classList.add('show');
+      gallery.setAttribute('aria-hidden','false');
+      gallery.scrollIntoView({behavior:'smooth'});
+    },900);
+  });
+
+  document.querySelectorAll('.photo-slot').forEach(slot=>{
+    slot.addEventListener('click', ()=>{
+      const idx = slot.dataset.index;
+      if(activeMsg && activeMsg!==idx) msgs[activeMsg].classList.remove('active');
+      if(activeMsg===idx){
+        msgs[idx].classList.toggle('active');
+        if(!msgs[idx].classList.contains('active')) activeMsg=null;
+      } else {
+        msgs[idx].classList.add('active');
+        activeMsg=idx;
+      }
+    });
+  });
+
+  function startFireworks(canvas,duration=3000){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    let running = true;
+    const gravity=0.06;
+    const colors=['#ffd166','#ff7b7b','#7afcff','#b693ff','#ffb3de'];
+    function rand(min,max){return Math.random()*(max-min)+min;}
+    function burst(x,y,m=36){
+      const count=Math.floor(rand(16,26))*(m/36);
+      for(let i=0;i<count;i++){
+        const s=rand(1.6,6.6)*(m/36),a=rand(0,Math.PI*2);
+        particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(900,1700),age:0,size:rand(2.6,5.6),color:colors[Math.floor(rand(0,colors.length))],decay:rand(0.992,0.997)});
+      }
+    }
+    for(let i=0;i<6;i++){
+      setTimeout(()=>burst(rand(canvas.width*0.15,canvas.width*0.85),rand(canvas.height*0.15,canvas.height*0.45),rand(24,48)),rand(120,duration-300));
+    }
+    setTimeout(()=>running=false,duration);
+    let last=performance.now();
+    requestAnimationFrame(function loop(now){
+      const dt=now-last; last=now;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for(let i=particles.length-1;i>=0;i--){
+        const p=particles[i];
+        p.age+=dt; p.vy+=gravity*(dt/16.67);
+        p.x+=p.vx*(dt/16.67); p.y+=p.vy*(dt/16.67);
+        p.vx*=p.decay; p.vy*=p.decay; p.size*=(0.999-(dt/10000));
+        const alpha=Math.max(0,1-(p.age/p.life));
+        if(alpha<=0.02||p.size<0.2||p.y>canvas.height+20){particles.splice(i,1);continue;}
+        ctx.beginPath(); ctx.fillStyle=p.color; ctx.globalAlpha=alpha;
+        ctx.shadowColor=p.color; ctx.shadowBlur=14;
+        ctx.arc(p.x,p.y,Math.max(1,p.size),0,Math.PI*2); ctx.fill(); ctx.closePath();
+        ctx.globalAlpha=1; ctx.shadowBlur=0;
+      }
+      if(running||particles.length>0) requestAnimationFrame(loop);
+    });
+  }
+  window.addEventListener('resize',()=>{fwCanvas.width=window.innerWidth; fwCanvas.height=window.innerHeight;});
+</script>
+</body>
+</html>
